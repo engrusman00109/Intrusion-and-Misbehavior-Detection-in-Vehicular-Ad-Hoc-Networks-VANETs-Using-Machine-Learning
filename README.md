@@ -71,15 +71,21 @@ $$\mathcal{L}^{(t)} \approx \sum_{i=1}^{N} \left[ g_i f_t(\mathbf{x}_i) + \frac{
 ### 4.2 Baseline Model 2 (Built-in): Light Gradient Boosting Machine (LightGBM)
 LightGBM utilizes Gradient-based One-Side Sampling (GOSS) and leaf-wise splitting via estimated variance gain:
 
-$$\tilde{V}_j(d) = \frac{1}{n} \left( \frac{\left(\sum_{x_i \in A_l} g_i + \frac{1-a}{b}\sum_{x_i \in B_l} g_i\right)^2}{n_l^j(d)} + \frac{\left(\sum_{x_i \in A_r} g_i + \frac{1-a}{b}\sum_{x_i \in B_r} g_i\right)^2}{n_r^j(d)} \right)$$
+$$
+\tilde{V}_j(d) = \frac{1}{n} \left( \frac{\left(\sum_{x_i \in A_l} g_i + \frac{1-a}{b}\sum_{x_i \in B_l} g_i\right)^2}{n_l^j(d)} + \frac{\left(\sum_{x_i \in A_r} g_i + \frac{1-a}{b}\sum_{x_i \in B_r} g_i\right)^2}{n_r^j(d)} \right)$$
 
 ### 4.3 Proposed Novel Architecture (Built from Scratch): PK-TCAN
+
 **PK-TCAN (Physics-Informed Kinematic-Temporal Cross-Attention Network)** processes sliding trajectories $\mathbf{X}_{t-L+1:t} \in \mathbb{R}^{L \times d}$ through:
+
 1. **Multi-Scale Dilated Causal Convolutions** ($r \in \{1, 2, 4\}$) for leak-free temporal feature extraction.
-2. **Kinematic-Physics Cross-Attention** weighing reported telemetry $\mathbf{X}_{\text{rep}}$ against physical consistency residuals $\mathbf{X}_{\text{phy}}$:
-   $$\mathbf{Z}_{\text{attn}} = \text{Softmax}\left(\frac{(\mathbf{H}\mathbf{W}_Q)(\mathbf{X}_{\text{phy}}\mathbf{W}_K)^\top}{\sqrt{d_k}}\right)(\mathbf{X}_{\text{rep}}\mathbf{W}_V) + \mathbf{H}$$
+2. **Kinematic-Physics Cross-Attention** weighing reported telemetry
+
+$$\mathbf{Z}_{\text{attn}} = \text{Softmax}\left(\frac{(\mathbf{H}\mathbf{W}_Q)(\mathbf{X}_{\text{phy}}\mathbf{W}_K)^\top}{\sqrt{d_k}}\right)(\mathbf{X}_{\text{rep}}\mathbf{W}_V) + \mathbf{H}$$
+
 3. **Custom Physics-Regularized Focal Loss** penalizing physically inconsistent benign predictions:
-   $$\mathcal{L}_{\text{PK-TCAN}} = -\alpha_t (1 - p_t)^\gamma \log(p_t) + \lambda_{\text{phy}} \cdot \mathbb{E}\left[ (1 - \hat{y}_i) \cdot \Delta p_{\text{err}, i}^2 \right]$$
+
+$$\mathcal{L}_{\text{PK-TCAN}} = -\alpha_t (1 - p_t)^\gamma \log(p_t) + \lambda_{\text{phy}} \cdot \mathbb{E}\left[ (1 - \hat{y}_i) \cdot \Delta p_{\text{err}, i}^2 \right]$$
 
 ---
 
