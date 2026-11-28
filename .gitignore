@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Jupyter / Colab checkpoints
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Large datasets & binary model artifacts (keep directory structure via .gitkeep)
+VeReMi-Dataset/
+veremi_extension_dataset/
+*.csv
+*.json
+*.joblib
+*.pt
+*.pth
+*.pkl
+*.h5
+
+# Keep README & documentation figures tracked
+!assets/figures/*.png
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
